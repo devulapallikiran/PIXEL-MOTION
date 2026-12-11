@@ -1,0 +1,354 @@
+
+// PIXEL MOTION - MAIN JAVASCRIPT
+
+// NAVIGATION
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav");
+
+function openPage(pageName) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === pageName);
+  });
+
+  navButtons.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === pageName
+    );
+  });
+
+  const titles = {
+    home: "Dashboard",
+    photo: "Photo Editor",
+    video: "Video Editor",
+    design: "Graphic Designer",
+    code: "Code Editor"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[pageName] || "Dashboard";
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    openPage(button.dataset.tab);
+  });
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    openPage(button.dataset.go);
+  });
+});
+
+
+// PHOTO EDITOR
+
+const photoCanvas = document.getElementById("photoCanvas");
+const photoCtx = photoCanvas.getContext("2d");
+
+let originalPhoto = null;
+
+function drawPhoto() {
+  if (!originalPhoto) return;
+
+  photoCtx.clearRect(
+    0, 0, photoCanvas.width, photoCanvas.height
+  );
+
+  const brightness =
+    document.getElementById("brightness").value;
+
+  const contrast =
+    document.getElementById("contrast").value;
+
+  const saturation =
+    document.getElementById("saturation").value;
+
+  photoCtx.filter =
+    `brightness(${brightness}%) ` +
+    `contrast(${contrast}%) ` +
+    `saturate(${saturation}%)`;
+
+  const scale = Math.min(
+    photoCanvas.width / originalPhoto.width,
+    photoCanvas.height / originalPhoto.height
+  );
+
+  const width = originalPhoto.width * scale;
+  const height = originalPhoto.height * scale;
+
+  photoCtx.drawImage(
+    originalPhoto,
+    (photoCanvas.width - width) / 2,
+    (photoCanvas.height - height) / 2,
+    width,
+    height
+  );
+
+  photoCtx.filter = "none";
+}
+
+document.getElementById("photoUpload")
+  .addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image.");
+      return;
+    }
+
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+
+    image.onload = () => {
+      originalPhoto = image;
+
+      ["brightness", "contrast", "saturation"]
+        .forEach(id => {
+          document.getElementById(id).value = 100;
+        });
+
+      drawPhoto();
+      URL.revokeObjectURL(url);
+    };
+
+    image.onerror = () => {
+      alert("Unable to load this image.");
+      URL.revokeObjectURL(url);
+    };
+
+    image.src = url;
+  });
+
+["brightness", "contrast", "saturation"]
+  .forEach(id => {
+    document.getElementById(id)
+      .addEventListener("input", drawPhoto);
+  });
+
+document.getElementById("resetPhoto")
+  .addEventListener("click", () => {
+
+    ["brightness", "contrast", "saturation"]
+      .forEach(id => {
+        document.getElementById(id).value = 100;
+      });
+
+    drawPhoto();
+  });
+
+document.getElementById("downloadPhoto")
+  .addEventListener("click", () => {
+
+    if (!originalPhoto) {
+      alert("Upload an image first!");
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.download = "pixel-motion-edited.png";
+    link.href = photoCanvas.toDataURL("image/png");
+    link.click();
+  });
+
+
+// VIDEO EDITOR
+
+const videoPlayer = document.getElementById("videoPlayer");
+
+let videoURL = null;
+let trimStart = 0;
+let trimEnd = 0;
+
+const videoUpload = document.getElementById("videoUpload");
+
+videoUpload.addEventListener("change", event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("video/")) {
+    alert("Please select a valid video.");
+    return;
+  }
+
+  if (videoURL) URL.revokeObjectURL(videoURL);
+
+  videoURL = URL.createObjectURL(file);
+  videoPlayer.src = videoURL;
+
+  document.getElementById("videoMessage").textContent =
+    "Video loaded successfully.";
+
+  trimStart = 0;
+  trimEnd = 0;
+});
+
+videoPlayer.addEventListener("loadedmetadata", () => {
+
+  document.getElementById("duration").textContent =
+    formatTime(videoPlayer.duration);
+
+  document.getElementById("videoSeek").value = 0;
+});
+
+videoPlayer.addEventListener("timeupdate", () => {
+
+  const current = videoPlayer.currentTime;
+  const total = videoPlayer.duration || 0;
+
+  document.getElementById("currentTime").textContent =
+    formatTime(current);
+
+  document.getElementById("videoSeek").value =
+    total ? (current / total) * 100 : 0;
+});
+
+document.getElementById("videoSeek")
+  .addEventListener("input", event => {
+
+    if (!videoPlayer.duration) return;
+
+    videoPlayer.currentTime =
+      (event.target.value / 100) * videoPlayer.duration;
+  });
+
+document.getElementById("videoStart")
+  .addEventListener("click", () => {
+
+    if (!videoPlayer.duration) return;
+
+    trimStart = videoPlayer.currentTime;
+    updateTrim();
+  });
+
+document.getElementById("videoEnd")
+  .addEventListener("click", () => {
+
+    if (!videoPlayer.duration) return;
+
+    trimEnd = videoPlayer.currentTime;
+    updateTrim();
+  });
+
+function updateTrim() {
+  const start = trimStart;
+  const end = trimEnd || videoPlayer.duration;
+
+  document.getElementById("trimInfo").textContent =
+    `Selected range: ${formatTime(start)} – ${formatTime(end)} ` +
+    (end <= start ? "(Invalid range)" : "");
+}
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "00:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return String(minutes).padStart(2, "0") +
+    ":" + String(secs).padStart(2, "0");
+}
+
+
+// GRAPHIC DESIGNER
+
+const designCanvas = document.getElementById("designCanvas");
+const designCtx = designCanvas.getContext("2d");
+
+function clearDesignBackground() {
+  designCtx.fillStyle = "#ffffff";
+  designCtx.fillRect(
+    0, 0, designCanvas.width, designCanvas.height
+  );
+}
+
+clearDesignBackground();
+
+document.getElementById("addText")
+  .addEventListener("click", () => {
+
+    const text = document.getElementById("designText").value;
+    const color = document.getElementById("designColor").value;
+
+    designCtx.fillStyle = color;
+    designCtx.font = "bold 55px Arial";
+    designCtx.textAlign = "center";
+
+    designCtx.fillText(
+      text || "PIXEL MOTION",
+      designCanvas.width / 2,
+      designCanvas.height / 2
+    );
+  });
+
+document.getElementById("addShape")
+  .addEventListener("click", () => {
+
+    const color = document.getElementById("designColor").value;
+
+    designCtx.fillStyle = color;
+    designCtx.fillRect(100, 100, 180, 120);
+  });
+
+document.getElementById("clearDesign")
+  .addEventListener("click", clearDesignBackground);
+
+document.getElementById("downloadDesign")
+  .addEventListener("click", () => {
+
+    const link = document.createElement("a");
+    link.download = "pixel-motion-design.png";
+    link.href = designCanvas.toDataURL("image/png");
+    link.click();
+  });
+
+
+// CODE EDITOR
+
+function runCode() {
+
+  const html =
+    document.getElementById("htmlCode").value;
+
+  const css =
+    document.getElementById("cssCode").value;
+
+  const js =
+    document.getElementById("jsCode").value;
+
+  const preview =
+    document.getElementById("codePreview");
+
+  // This is a local code playground.
+  // Run only code you trust.
+
+  const source = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>${css}</style>
+</head>
+<body>
+${html}
+<script>
+${js.replace(/<\/script/gi, "<\\/script")}
+<\/script>
+</body>
+</html>`;
+
+  preview.srcdoc = source;
+}
+
+document.getElementById("runCode")
+  .addEventListener("click", runCode);
+
+// Load initial example
+runCode();
+
+console.log("PIXEL MOTION loaded successfully!");

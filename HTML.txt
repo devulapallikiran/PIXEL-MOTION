@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL MOTION - Creative Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">PIXEL<span>MOTION</span></div>
+    <p class="small">CREATIVE STUDIO</p>
+
+    <button class="nav active" data-tab="home">⌂ Dashboard</button>
+    <button class="nav" data-tab="photo">▧ Photo Editor</button>
+    <button class="nav" data-tab="video">▶ Video Editor</button>
+    <button class="nav" data-tab="design">✦ Graphic Designer</button>
+    <button class="nav" data-tab="code">〈〉 Code Editor</button>
+
+    <div class="sidebar-bottom">
+      <p>PIXEL MOTION</p>
+      <small>Creative without limits.</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p>Welcome to your creative workspace.</p>
+      </div>
+      <div class="profile">PM</div>
+    </header>
+
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <span class="tag">YOUR CREATIVE SPACE</span>
+          <h1>Make something<br><span>extraordinary.</span></h1>
+          <p>Edit photos, videos, graphics and code in one place.</p>
+          <button class="primary" data-go="photo">Start Creating →</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Creative Tools</h2>
+
+      <div class="cards">
+        <div class="tool-card" data-go="photo">
+          <div class="tool-icon">▧</div>
+          <h3>Photo Editor</h3>
+          <p>Filters, brightness and image editing.</p>
+          <span>Open Editor →</span>
+        </div>
+
+        <div class="tool-card" data-go="video">
+          <div class="tool-icon">▶</div>
+          <h3>Video Editor</h3>
+          <p>Upload and preview your videos.</p>
+          <span>Open Editor →</span>
+        </div>
+
+        <div class="tool-card" data-go="design">
+          <div class="tool-icon">✦</div>
+          <h3>Graphic Designer</h3>
+          <p>Create graphics, posters and text.</p>
+          <span>Open Editor →</span>
+        </div>
+
+        <div class="tool-card" data-go="code">
+          <div class="tool-icon">〈〉</div>
+          <h3>Code Editor</h3>
+          <p>Write and preview HTML, CSS and JS.</p>
+          <span>Open Editor →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO EDITOR -->
+    <section id="photo" class="page">
+      <div class="editor">
+        <div class="toolbar">
+          <h3>Photo Studio</h3>
+          <label class="upload">
+            Upload Image
+            <input type="file" id="photoUpload" accept="image/*">
+          </label>
+          <button id="downloadPhoto">Download PNG</button>
+        </div>
+
+        <div class="photo-workspace">
+          <canvas id="photoCanvas" width="800" height="500"></canvas>
+        </div>
+
+        <div class="controls">
+          <label>Brightness
+            <input type="range" id="brightness" min="0" max="200" value="100">
+          </label>
+          <label>Contrast
+            <input type="range" id="contrast" min="0" max="200" value="100">
+          </label>
+          <label>Saturation
+            <input type="range" id="saturation" min="0" max="200" value="100">
+          </label>
+          <button id="resetPhoto">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO EDITOR -->
+    <section id="video" class="page">
+      <div class="editor">
+        <div class="toolbar">
+          <h3>Video Studio</h3>
+          <label class="upload">
+            Upload Video
+            <input type="file" id="videoUpload" accept="video/*">
+          </label>
+        </div>
+
+        <div class="video-workspace">
+          <video id="videoPlayer" controls></video>
+          <p id="videoMessage">Upload a video to start editing.</p>
+        </div>
+
+        <div class="timeline">
+          <h3>Video Timeline</h3>
+          <input type="range" id="videoSeek" min="0" max="100" value="0">
+          <div class="time-labels">
+            <span id="currentTime">00:00</span>
+            <span id="duration">00:00</span>
+          </div>
+          <button id="videoStart">Set Start</button>
+          <button id="videoEnd">Set End</button>
+          <p id="trimInfo">Trim range: Full video</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPHIC DESIGNER -->
+    <section id="design" class="page">
+      <div class="editor">
+        <div class="toolbar">
+          <h3>Graphic Studio</h3>
+          <button id="addText">Add Text</button>
+          <button id="addShape">Add Shape</button>
+          <button id="clearDesign">Clear</button>
+          <button id="downloadDesign">Export PNG</button>
+        </div>
+
+        <div class="design-workspace">
+          <canvas id="designCanvas" width="900" height="520"></canvas>
+        </div>
+        <div class="controls">
+          <label>Text
+            <input id="designText" type="text" value="PIXEL MOTION">
+          </label>
+          <label>Color
+            <input id="designColor" type="color" value="#8b5cf6">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODE EDITOR -->
+    <section id="code" class="page">
+      <div class="editor">
+        <div class="toolbar">
+          <h3>Code Studio</h3>
+          <button id="runCode" class="primary">▶ Run Code</button>
+        </div>
+
+        <div class="code-workspace">
+          <div class="code-inputs">
+            <label>HTML</label>
+            <textarea id="htmlCode" spellcheck="false"><h1>Hello World!</h1>
+<p>Welcome to PIXEL MOTION.</p></textarea>
+
+            <label>CSS</label>
+            <textarea id="cssCode" spellcheck="false">body {
+  background: #171525;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+h1 { color: #a78bfa; }</textarea>
+
+            <label>JavaScript</label>
+            <textarea id="jsCode" spellcheck="false">console.log("Welcome to PIXEL MOTION!");</textarea>
+          </div>
+
+          <div class="preview">
+            <h3>Live Preview</h3>
+            <iframe id="codePreview" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
