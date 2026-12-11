@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>EDITORA — Online Video Studio</title>
+<style>
+:root{--bg:#f7f7f5;--white:#fff;--ink:#22231f;--muted:#85867f;--line:#e8e7e1;--gold:#a77d4d;--soft:#f1eee8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:72px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.15em}.logo{width:36px;height:36px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:22px Georgia}.brand small{display:block;font-size:8px;letter-spacing:.22em;color:var(--muted)}.tag{border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:10px;color:var(--muted)}
+main{max-width:1450px;margin:auto;padding:34px 4vw 50px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.intro h1{font:500 clamp(32px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0}.intro p{max-width:600px;color:var(--muted);font-size:13px;margin:0}.project{font-size:10px;color:var(--muted);white-space:nowrap}.project input{width:140px;border:0;border-bottom:1px solid var(--line);background:none;padding:7px;outline:0;color:var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.panel{background:var(--white);border:1px solid var(--line);box-shadow:0 12px 40px #22231f0b}.editor{min-width:0}.toolbar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted);letter-spacing:.1em}.toolbar b{color:var(--ink)}.stage{background:#22231f;min-height:380px;display:grid;place-items:center;padding:24px;position:relative}.screen{width:min(100%,720px);aspect-ratio:16/9;background:#30312d;display:grid;place-items:center;overflow:hidden}.screen video{width:100%;height:100%;object-fit:contain;background:#161714}.empty{text-align:center;color:#eee;padding:20px}.empty .symbol{width:52px;height:52px;border:1px solid #9a8c78;border-radius:50%;display:grid;place-items:center;margin:auto auto 15px;color:#d3b48c;font-size:24px}.empty h2{font:22px Georgia;margin:0 0 7px}.empty p{font-size:11px;color:#bbb;margin:0 0 17px}.hint{position:absolute;bottom:12px;left:16px;color:#aaa;font-size:9px}
+.btn{border:0;background:var(--ink);color:white;padding:11px 16px;border-radius:3px;font-size:11px;font-weight:700}.btn:hover{background:var(--gold)}.btn.gold{background:var(--gold)}.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.playbar{height:55px;background:#292a26;color:white;display:flex;align-items:center;gap:12px;padding:0 17px}.play{width:30px;height:30px;border:0;border-radius:50%;background:var(--gold);color:white}.time{font:11px monospace;color:#e5e2dc}.playbar input{flex:1;min-width:30px;accent-color:var(--gold)}
+.side{padding:18px}.side h2{font:20px Georgia;margin:0 0 4px}.sub{font-size:10px;color:var(--muted);margin:0 0 17px}.drop{background:#fbfaf8;border:1px dashed #d5d0c5;text-align:center;padding:18px 10px;margin-bottom:18px;cursor:pointer}.drop .up{font-size:22px;color:var(--gold)}.drop b{display:block;font-size:11px;margin:5px}.drop span{font-size:10px;color:var(--muted)}.setting{border-top:1px solid var(--line);padding:14px 0}.setting-title{font-size:11px;font-weight:750;display:flex;justify-content:space-between;margin-bottom:10px}.setting-title span{font-weight:400;color:var(--muted)}.range-row{display:grid;grid-template-columns:1fr 68px;align-items:center;gap:8px;margin:8px 0}.range-row label{font-size:10px;color:var(--muted)}.range-row input[type=number]{width:68px;border:1px solid var(--line);padding:6px;border-radius:3px;font-size:11px}.side input[type=range]{width:100%;accent-color:var(--gold)}select{width:100%;padding:9px;border:1px solid var(--line);background:white;font-size:11px}.export{width:100%;margin-top:12px}.status{font-size:10px;color:var(--muted);min-height:26px;margin-top:9px}
+.timeline{margin-top:16px;padding:17px 18px}.timeline-head{display:flex;justify-content:space-between;margin-bottom:14px}.timeline-head b{font:19px Georgia}.timeline-head span,.tracklabel{font-size:10px;color:var(--muted)}.track{height:55px;background:#f4f3ef;border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden}.clip{position:absolute;top:5px;bottom:5px;left:0;right:0;border:2px solid var(--gold);border-radius:3px;background:linear-gradient(90deg,#e8ddce,#d8c2a6);display:grid;place-items:center;color:#725a3d;font-size:10px;font-weight:700;overflow:hidden;white-space:nowrap}.scale{display:flex;justify-content:space-between;color:#999;font:9px monospace;margin-top:6px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}.tools .btn{padding:8px 11px}.tip{margin-left:auto;color:var(--muted);font-size:10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:white;border:1px solid var(--line);padding:15px}.feature b{display:block;font:16px Georgia;margin-bottom:4px}.feature span{font-size:10px;color:var(--muted)}
+footer{max-width:1450px;margin:auto;padding:0 4vw 28px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between}#file{display:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.side h2,.side .sub,.drop,.export,.status{grid-column:1/-1}.stage{min-height:290px}}
+@media(max-width:600px){header{height:62px;padding:0 16px}main{padding:25px 14px 35px}.intro{display:block}.project{margin-top:14px}.workspace{gap:12px}.side{display:block}.stage{min-height:220px;padding:12px}.timeline{padding:14px 11px}.features{grid-template-columns:1fr}footer{padding:0 14px 24px;display:block}footer span{display:block;margin:5px 0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">E.</span><span>EDITORA<small>ONLINE VIDEO STUDIO</small></span></div><span class="tag">BROWSER EDITOR · BETA</span></header>
+<main>
+<section class="intro"><div><div class="eyebrow">Create without limits</div><h1>Your story. Your edit.</h1><p>A clean, elegant workspace to bring your footage together. Upload a clip, set your trim points, preview the result and export directly from your browser.</p></div><label class="project">PROJECT <input id="projectName" value="Untitled project" aria-label="Project name"></label></section>
+<section class="workspace">
+<div class="panel editor">
+<div class="toolbar"><span><b>EDITOR</b>　 /　 PREVIEW　 /　 CANVAS 16:9</span><span>● LOCAL WORKSPACE</span></div>
+<div class="stage"><div class="screen"><div class="empty" id="empty"><div class="symbol">↑</div><h2>Start with your footage</h2><p>Upload an MP4, WebM or MOV video to begin.</p><button class="btn gold" id="choose">Choose video</button></div><video id="video" controls playsinline hidden></video></div><span class="hint">PREVIEW WINDOW</span></div>
+<div class="playbar"><button class="play" id="play" disabled>▶</button><span class="time" id="now">00:00</span><input id="scrub" type="range" min="0" max="100" value="0" disabled><span class="time" id="duration">00:00</span></div>
+</div>
+<aside class="panel side">
+<h2>Media & settings</h2><p class="sub">Bring in your footage and shape your cut.</p>
+<div class="drop" id="drop"><div class="up">⇧</div><b>Drop your video here</b><span>or browse files · MP4, WebM, MOV</span><div style="margin-top:11px"><button class="btn light" id="browse">Browse files</button></div></div>
+<div class="setting"><div class="setting-title">Trim video <span>Start & end</span></div>
+<div class="range-row"><label for="startN">START TIME (SEC)</label><input id="startN" type="number" min="0" step=".1" value="0"></div><input id="startR" type="range" min="0" max="100" value="0" disabled>
+<div class="range-row" style="margin-top:13px"><label for="endN">END TIME (SEC)</label><input id="endN" type="number" min="0" step=".1" value="0"></div><input id="endR" type="range" min="0" max="100" value="100" disabled></div>
+<div class="setting"><div class="setting-title">Export quality <span>WebM</span></div><select id="quality"><option value="high">High quality</option><option value="standard">Standard quality</option></select></div>
+<button class="btn gold export" id="export" disabled>Export trimmed video ↗</button><div class="status" id="status" role="status">Upload a video to unlock editing tools.</div><input type="file" id="file" accept="video/*">
+</aside></section>
+<section class="panel timeline"><div class="timeline-head"><b>Timeline</b><span id="total">No media loaded</span></div><div class="tracklabel">VIDEO TRACK · V1</div><div class="track"><div class="clip" id="clip">YOUR VIDEO WILL APPEAR HERE</div></div><div class="scale"><span>00:00</span><span id="mid">00:00</span><span id="endScale">00:00</span></div><div class="tools"><button class="btn light" id="setStart" disabled>Set start to playhead</button><button class="btn light" id="setEnd" disabled>Set end to playhead</button><span class="tip">Tip: Move the playhead to find a precise cut.</span></div></section>
+<section class="features"><div class="feature"><b>Private by design</b><span>Your video stays in your browser in this demo editor.</span></div><div class="feature"><b>Quick trimming</b><span>Choose the exact start and end points of your clip.</span></div><div class="feature"><b>Ready to share</b><span>Export your trimmed clip and continue your workflow.</span></div></section>
+</main>
+<footer><span>© <span id="year"></span> EDITORA. A more considered way to create.</span><span>Demo editor · Processing happens locally in your browser.</span></footer>
+<script>
+const $=id=>document.getElementById(id),v=$('video'),file=$('file');let url=null,dur=0,recording=false;
+const fmt=n=>{n=Math.max(0,Number(n)||0);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')};
+function picker(){file.click()}$('choose').onclick=picker;$('browse').onclick=picker;$('drop').onclick=e=>{if(e.target.tagName!=='BUTTON')picker()};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').style.borderColor='var(--gold)'};$('drop').ondragleave=()=>$('drop').style.borderColor='';
+$('drop').ondrop=e=>{e.preventDefault();$('drop').style.borderColor='';if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};file.onchange=()=>{if(file.files[0])load(file.files[0])};
+function load(f){if(!f.type.startsWith('video/')){$('status').textContent='Please choose a video file.';return}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);v.src=url;v.hidden=false;$('empty').hidden=true;$('status').textContent='Loading video…';
+v.onloadedmetadata=()=>{dur=v.duration;if(!Number.isFinite(dur))return;$('startR').disabled=$('endR').disabled=$('scrub').disabled=false;$('play').disabled=$('export').disabled=$('setStart').disabled=$('setEnd').disabled=false;
+['startR','endR'].forEach(id=>$(id).max=dur);$('scrub').max=dur;$('startN').max=$('endN').max=dur;$('startN').value=0;$('startR').value=0;$('endN').value=dur;$('endR').value=dur;
+$('duration').textContent=fmt(dur);$('total').textContent=fmt(dur)+' total duration';$('mid').textContent=fmt(dur/2);$('endScale').textContent=fmt(dur);$('clip').textContent=f.name.length>36?f.name.slice(0,33)+'…':f.name;$('status').textContent='Video ready. Adjust your trim points and preview.';update()};
+}
+function vals(){return{start:Math.max(0,Math.min(dur,Number($('startN').value)||0)),end:Math.max(0,Math.min(dur,Number($('endN').value)||0))}}
+function update(which){let{start,end}=vals();if(end<start){if(which==='start')end=start;else start=end}$('startN').value=start.toFixed(1);$('endN').value=end.toFixed(1);$('startR').value=start;$('endR').value=end;$('clip').style.left=(start/dur*100)+'%';$('clip').style.right=((dur-end)/dur*100)+'%';$('status').textContent='Selected clip: '+(end-start).toFixed(1)+' seconds.'}
+$('startR').oninput=()=>{$('startN').value=$('startR').value;update('start')};$('endR').oninput=()=>{$('endN').value=$('endR').value;update('end')};$('startN').onchange=()=>update('start');$('endN').onchange=()=>update('end');
+$('play').onclick=()=>{if(v.paused){let{start,end}=vals();if(v.currentTime<start||v.currentTime>=end)v.currentTime=start;v.play();$('play').textContent='Ⅱ'}else{v.pause();$('play').textContent='▶'}};
+v.ontimeupdate=()=>{$('scrub').value=v.currentTime;$('now').textContent=fmt(v.currentTime);if(v.currentTime>=vals().end&&!v.paused){v.pause();$('play').textContent='▶'}};
+v.onpause=()=>$('play').textContent='▶';$('scrub').oninput=()=>v.currentTime=Number($('scrub').value);
+$('setStart').onclick=()=>{if(v.currentTime<vals().end){$('startN').value=v.currentTime;update('start')}};$('setEnd').onclick=()=>{if(v.currentTime>vals().start){$('endN').value=v.currentTime;update('end')}};
+$('export').onclick=()=>{if(recording||!v.src)return;let{start,end}=vals();if(end-start<.2){$('status').textContent='Choose a clip at least 0.2 seconds long.';return}
+if(!HTMLCanvasElement.prototype.captureStream||!window.MediaRecorder){$('status').textContent='Export is not supported here. Try the latest Chrome or Edge.';return}
+recording=true;$('export').disabled=true;v.pause();$('status').textContent='Preparing export…';
+const c=document.createElement('canvas'),w=Math.min($('quality').value==='high'?1920:1280,v.videoWidth||1280),h=Math.round(w/(v.videoWidth/(v.videoHeight||1)||16/9));c.width=w;c.height=h;const ctx=c.getContext('2d'),stream=c.captureStream(30);
+try{if(v.captureStream)v.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
+let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:$('quality').value==='high'?6000000:2500000})}catch(e){rec=new MediaRecorder(stream)}
+let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onerror=()=>finish('Export failed. Please try another video.');
+rec.onstop=()=>{let blob=new Blob(chunks,{type:rec.mimeType||'video/webm'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(($('projectName').value||'edited-video').trim().replace(/[^a-z0-9-_]+/gi,'-'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);finish('Export complete. Your trimmed video has been downloaded.')};
+function finish(msg){recording=false;$('export').disabled=false;stream.getTracks().forEach(t=>t.stop());$('status').textContent=msg}
+let raf;function draw(){if(!recording)return;try{ctx.drawImage(v,0,0,w,h)}catch(e){}raf=requestAnimationFrame(draw)}
+v.currentTime=start;v.onseeked=()=>{v.onseeked=null;draw();rec.start(200);v.play().catch(()=>{});$('status').textContent='Exporting… keep this tab open.'};
+const check=()=>{if(v.currentTime>=end){v.pause();if(rec.state!=='inactive')rec.stop();cancelAnimationFrame(raf)}else if(recording)requestAnimationFrame(check)};v.addEventListener('timeupdate',check);
+rec.addEventListener('stop',()=>v.removeEventListener('timeupdate',check),{once:true});
+};
+$('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
