@@ -2,209 +2,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIXEL MOTION - Creative Studio</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL MOTION | Wedding Films & Photography</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090909;
+  --card: #141414;
+  --gold: #d6b477;
+  --white: #f8f5ef;
+  --muted: #99938b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+
+a { text-decoration:none; color:inherit; }
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:22px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(9,9,9,.85);
+  backdrop-filter:blur(15px);
+  z-index:1000;
+  border-bottom:1px solid #ffffff12;
+}
+
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  letter-spacing:4px;
+  color:var(--gold);
+}
+
+.nav-links {
+  display:flex;
+  gap:32px;
+  align-items:center;
+  font-size:13px;
+  color:#ddd;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.btn {
+  display:inline-block;
+  padding:14px 27px;
+  background:var(--gold);
+  color:#111;
+  font-size:12px;
+  letter-spacing:1px;
+  font-weight:700;
+  transition:.3s;
+  border:1px solid var(--gold);
+}
+
+.btn:hover {
+  background:transparent;
+  color:var(--gold);
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:140px 10% 80px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35)),
+  url('https://images.unsplash.com/photo-1519741497674-611481863552?w=2000') center/cover;
+}
+
+.hero-content { max-width:700px; }
+
+.tag {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(55px,8vw,105px);
+  line-height:.98;
+  font-weight:400;
+  margin-bottom:25px;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+  color:#c1bbb3;
+  line-height:1.9;
+  max-width:500px;
+  margin-bottom:35px;
+  font-size:14px;
+}
+
+.section {
+  padding:110px 9%;
+}
+
+.section-title { text-align:center; margin-bottom:60px; }
+
+.section-title small {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+}
+
+.section-title h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:55px;
+  font-weight:400;
+  margin-top:15px;
+}
+
+.section-title p {
+  color:var(--muted);
+  margin-top:12px;
+  font-size:14px;
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about img {
+  width:100%;
+  height:530px;
+  object-fit:cover;
+}
+
+.about h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:57px;
+  font-weight:400;
+  margin:20px 0;
+}
+
+.about p {
+  color:var(--muted);
+  line-height:2;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.gold { color:var(--gold); }
+
+.portfolio-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.work {
+  position:relative;
+  height:390px;
+  overflow:hidden;
+  background:var(--card);
+}
+
+.work img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s,opacity .7s;
+}
+
+.work:hover img {
+  transform:scale(1.08);
+  opacity:.65;
+}
+
+.work-info {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:30px 22px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+
+.work-info h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+}
+
+.work-info span {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.services {
+  background:#111;
+}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card {
+  background:#191919;
+  padding:40px 30px;
+  border:1px solid #ffffff12;
+  transition:.4s;
+}
+
+.service-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-8px);
+}
+
+.service-card .number {
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+}
+
+.service-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  margin:20px 0 12px;
+}
+
+.service-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.quote {
+  text-align:center;
+  padding:120px 10%;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+  url('https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1800') center/cover;
+}
+
+.quote h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,6vw,70px);
+  font-weight:400;
+  max-width:850px;
+  margin:25px auto 35px;
+}
+
+.contact {
+  text-align:center;
+}
+
+.contact h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:60px;
+  margin:20px 0;
+}
+
+.contact p {
+  color:var(--muted);
+  margin-bottom:35px;
+}
+
+footer {
+  border-top:1px solid #ffffff15;
+  padding:35px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer span { color:var(--gold); }
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:900px) {
+  .nav-links { gap:13px; font-size:11px; }
+  .about { grid-template-columns:1fr; }
+  .portfolio-grid { grid-template-columns:repeat(2,1fr); }
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  nav { padding:18px 5%; }
+  .logo { font-size:23px; }
+  .nav-links {
+    display:none;
+  }
+  .hero { padding:130px 7% 70px; }
+  .section { padding:75px 6%; }
+  .section-title h2 { font-size:43px; }
+  .portfolio-grid,.service-grid { grid-template-columns:1fr; }
+  .work { height:400px; }
+  .about h2 { font-size:43px; }
+  footer {
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<div class="app">
+<nav>
+  <a href="#" class="logo">PIXEL MOTION.</a>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#services">SERVICES</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <a href="#contact" class="btn">BOOK NOW ↗</a>
+</nav>
 
-  <aside class="sidebar">
-    <div class="logo">PIXEL<span>MOTION</span></div>
-    <p class="small">CREATIVE STUDIO</p>
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="tag">WEDDING FILMS · CINEMATIC STORIES</div>
+    <h1>Every Love<br>Has A <span>Story.</span></h1>
+    <p>
+      We capture the magic of your special moments and
+      transform them into timeless cinematic memories.
+      Your story deserves to be extraordinary.
+    </p>
+    <a href="#portfolio" class="btn">EXPLORE OUR WORK ↗</a>
+  </div>
+</section>
 
-    <button class="nav active" data-tab="home">⌂ Dashboard</button>
-    <button class="nav" data-tab="photo">▧ Photo Editor</button>
-    <button class="nav" data-tab="video">▶ Video Editor</button>
-    <button class="nav" data-tab="design">✦ Graphic Designer</button>
-    <button class="nav" data-tab="code">〈〉 Code Editor</button>
-
-    <div class="sidebar-bottom">
-      <p>PIXEL MOTION</p>
-      <small>Creative without limits.</small>
+<section class="section" id="about">
+  <div class="about reveal">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1000" alt="Wedding photography">
+    <div>
+      <small class="gold">OUR STORY</small>
+      <h2>More Than Just <span class="gold">A Wedding Film.</span></h2>
+      <p>
+        At Pixel Motion, we believe every wedding is a beautiful
+        story waiting to be told. From emotional moments to
+        unforgettable celebrations, we capture every detail
+        with creativity, passion and cinematic excellence.
+      </p>
+      <p>
+        We don't just capture moments. We preserve emotions
+        that you can relive forever.
+      </p>
+      <a href="#contact" class="btn">LET'S CREATE MAGIC</a>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <main class="main">
+<section class="section" id="portfolio">
+  <div class="section-title reveal">
+    <small>OUR CREATIONS</small>
+    <h2>Selected <span class="gold">Stories.</span></h2>
+    <p>A collection of beautiful moments captured forever.</p>
+  </div>
 
-    <header class="topbar">
-      <div>
-        <h2 id="pageTitle">Dashboard</h2>
-        <p>Welcome to your creative workspace.</p>
+  <div class="portfolio-grid">
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Wedding">
+      <div class="work-info">
+        <span>01 / WEDDING FILM</span>
+        <h3>The Beginning</h3>
       </div>
-      <div class="profile">PM</div>
-    </header>
+    </div>
 
-    <section id="home" class="page active">
-      <div class="hero">
-        <div>
-          <span class="tag">YOUR CREATIVE SPACE</span>
-          <h1>Make something<br><span>extraordinary.</span></h1>
-          <p>Edit photos, videos, graphics and code in one place.</p>
-          <button class="primary" data-go="photo">Start Creating →</button>
-        </div>
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Wedding ceremony">
+      <div class="work-info">
+        <span>02 / CINEMATIC</span>
+        <h3>Forever Together</h3>
       </div>
+    </div>
 
-      <h2 class="section-title">Creative Tools</h2>
-
-      <div class="cards">
-        <div class="tool-card" data-go="photo">
-          <div class="tool-icon">▧</div>
-          <h3>Photo Editor</h3>
-          <p>Filters, brightness and image editing.</p>
-          <span>Open Editor →</span>
-        </div>
-
-        <div class="tool-card" data-go="video">
-          <div class="tool-icon">▶</div>
-          <h3>Video Editor</h3>
-          <p>Upload and preview your videos.</p>
-          <span>Open Editor →</span>
-        </div>
-
-        <div class="tool-card" data-go="design">
-          <div class="tool-icon">✦</div>
-          <h3>Graphic Designer</h3>
-          <p>Create graphics, posters and text.</p>
-          <span>Open Editor →</span>
-        </div>
-
-        <div class="tool-card" data-go="code">
-          <div class="tool-icon">〈〉</div>
-          <h3>Code Editor</h3>
-          <p>Write and preview HTML, CSS and JS.</p>
-          <span>Open Editor →</span>
-        </div>
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=900" alt="Wedding couple">
+      <div class="work-info">
+        <span>03 / PRE-WEDDING</span>
+        <h3>Love In Frames</h3>
       </div>
-    </section>
+    </div>
 
-    <!-- PHOTO EDITOR -->
-    <section id="photo" class="page">
-      <div class="editor">
-        <div class="toolbar">
-          <h3>Photo Studio</h3>
-          <label class="upload">
-            Upload Image
-            <input type="file" id="photoUpload" accept="image/*">
-          </label>
-          <button id="downloadPhoto">Download PNG</button>
-        </div>
-
-        <div class="photo-workspace">
-          <canvas id="photoCanvas" width="800" height="500"></canvas>
-        </div>
-
-        <div class="controls">
-          <label>Brightness
-            <input type="range" id="brightness" min="0" max="200" value="100">
-          </label>
-          <label>Contrast
-            <input type="range" id="contrast" min="0" max="200" value="100">
-          </label>
-          <label>Saturation
-            <input type="range" id="saturation" min="0" max="200" value="100">
-          </label>
-          <button id="resetPhoto">Reset Filters</button>
-        </div>
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900" alt="Wedding details">
+      <div class="work-info">
+        <span>04 / PHOTOGRAPHY</span>
+        <h3>Golden Moments</h3>
       </div>
-    </section>
+    </div>
 
-    <!-- VIDEO EDITOR -->
-    <section id="video" class="page">
-      <div class="editor">
-        <div class="toolbar">
-          <h3>Video Studio</h3>
-          <label class="upload">
-            Upload Video
-            <input type="file" id="videoUpload" accept="video/*">
-          </label>
-        </div>
-
-        <div class="video-workspace">
-          <video id="videoPlayer" controls></video>
-          <p id="videoMessage">Upload a video to start editing.</p>
-        </div>
-
-        <div class="timeline">
-          <h3>Video Timeline</h3>
-          <input type="range" id="videoSeek" min="0" max="100" value="0">
-          <div class="time-labels">
-            <span id="currentTime">00:00</span>
-            <span id="duration">00:00</span>
-          </div>
-          <button id="videoStart">Set Start</button>
-          <button id="videoEnd">Set End</button>
-          <p id="trimInfo">Trim range: Full video</p>
-        </div>
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900" alt="Wedding couple portrait">
+      <div class="work-info">
+        <span>05 / PORTRAITS</span>
+        <h3>Pure Emotions</h3>
       </div>
-    </section>
+    </div>
 
-    <!-- GRAPHIC DESIGNER -->
-    <section id="design" class="page">
-      <div class="editor">
-        <div class="toolbar">
-          <h3>Graphic Studio</h3>
-          <button id="addText">Add Text</button>
-          <button id="addShape">Add Shape</button>
-          <button id="clearDesign">Clear</button>
-          <button id="downloadDesign">Export PNG</button>
-        </div>
-
-        <div class="design-workspace">
-          <canvas id="designCanvas" width="900" height="520"></canvas>
-        </div>
-        <div class="controls">
-          <label>Text
-            <input id="designText" type="text" value="PIXEL MOTION">
-          </label>
-          <label>Color
-            <input id="designColor" type="color" value="#8b5cf6">
-          </label>
-        </div>
+    <div class="work reveal">
+      <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=900" alt="Wedding celebration">
+      <div class="work-info">
+        <span>06 / CELEBRATION</span>
+        <h3>One Beautiful Day</h3>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- CODE EDITOR -->
-    <section id="code" class="page">
-      <div class="editor">
-        <div class="toolbar">
-          <h3>Code Studio</h3>
-          <button id="runCode" class="primary">▶ Run Code</button>
-        </div>
+<section class="section services" id="services">
+  <div class="section-title reveal">
+    <small>WHAT WE DO</small>
+    <h2>Our <span class="gold">Expertise.</span></h2>
+    <p>Every detail crafted with passion and creativity.</p>
+  </div>
 
-        <div class="code-workspace">
-          <div class="code-inputs">
-            <label>HTML</label>
-            <textarea id="htmlCode" spellcheck="false"><h1>Hello World!</h1>
-<p>Welcome to PIXEL MOTION.</p></textarea>
+  <div class="service-grid">
+    <div class="service-card reveal">
+      <div class="number">01</div>
+      <h3>Cinematic Wedding Films</h3>
+      <p>Beautiful storytelling with cinematic visuals and emotional moments.</p>
+    </div>
 
-            <label>CSS</label>
-            <textarea id="cssCode" spellcheck="false">body {
-  background: #171525;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 40px;
-}
-h1 { color: #a78bfa; }</textarea>
+    <div class="service-card reveal">
+      <div class="number">02</div>
+      <h3>Wedding Photography</h3>
+      <p>Timeless photographs capturing every beautiful detail.</p>
+    </div>
 
-            <label>JavaScript</label>
-            <textarea id="jsCode" spellcheck="false">console.log("Welcome to PIXEL MOTION!");</textarea>
-          </div>
+    <div class="service-card reveal">
+      <div class="number">03</div>
+      <h3>Pre-Wedding Films</h3>
+      <p>Creative couple films that celebrate your love story.</p>
+    </div>
 
-          <div class="preview">
-            <h3>Live Preview</h3>
-            <iframe id="codePreview" sandbox="allow-scripts"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="service-card reveal">
+      <div class="number">04</div>
+      <h3>Highlight Videos</h3>
+      <p>Your special day transformed into a beautiful cinematic highlight.</p>
+    </div>
 
-  </main>
-</div>
+    <div class="service-card reveal">
+      <div class="number">05</div>
+      <h3>Drone Cinematography</h3>
+      <p>Stunning aerial perspectives for unforgettable wedding visuals.</p>
+    </div>
 
-<script src="script.js"></script>
+    <div class="service-card reveal">
+      <div class="number">06</div>
+      <h3>Creative Editing</h3>
+      <p>Professional editing, color grading and cinematic finishing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <small class="gold">THE ART OF STORYTELLING</small>
+  <h2>"Some moments deserve to be remembered for a lifetime."</h2>
+  <a href="#contact" class="btn">CREATE YOUR STORY ↗</a>
+</section>
+
+<section class="section contact" id="contact">
+  <small class="gold">LET'S CONNECT</small>
+  <h2>Let's Capture <span class="gold">Your Story.</span></h2>
+  <p>Your wedding memories deserve something extraordinary.</p>
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Pixel%20Motion%2C%20I%20want%20to%20book%20a%20wedding%20shoot." class="btn" target="_blank">BOOK YOUR WEDDING ↗</a>
+</section>
+
+<footer>
+  <div class="logo">PIXEL MOTION.</div>
+  <p>© 2026 PIXEL MOTION. All Rights Reserved.</p>
+  <p>CRAFTED WITH <span>♥</span> FOR LOVE STORIES.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
 </body>
 </html>
